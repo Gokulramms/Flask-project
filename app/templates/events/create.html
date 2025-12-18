@@ -1,0 +1,32 @@
+{% extends "layouts/base.html" %}
+{% block title %}Create Event · EventScheduler{% endblock %}
+
+{% block content %}
+<h1>Create Event</h1>
+
+<div class="card form-card">
+  <form method="post">
+    <div class="form-group">
+      <label>Event Title</label>
+      <input name="title" placeholder="Tech Talk / Workshop" required>
+    </div>
+
+    <div class="form-group">
+      <label>Description</label>
+      <textarea name="description" placeholder="Optional details"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Start Time</label>
+      <input type="datetime-local" name="start_time" required>
+    </div>
+
+    <div class="form-group">
+      <label>End Time</label>
+      <input type="datetime-local" name="end_time" required>
+    </div>
+
+    <button class="btn primary">Create Event</button>
+  </form>
+</div>
+{% endblock %}

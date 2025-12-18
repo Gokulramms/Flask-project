@@ -1,0 +1,13 @@
+{% extends "layouts/base.html" %}
+{% block title %}Conflict · EventScheduler{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h1>⚠ Allocation Conflict</h1>
+  <p class="muted">{{ error }}</p>
+
+  <a class="btn primary" href="{{ url_for('allocations.allocate') }}">
+    Try Another Allocation
+  </a>
+</div>
+{% endblock %}

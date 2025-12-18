@@ -1,0 +1,26 @@
+{% extends "layouts/base.html" %}
+{% block title %}Resources · EventScheduler{% endblock %}
+
+{% block content %}
+<div class="header-row">
+  <h1>Resources</h1>
+  <a class="btn primary" href="{{ url_for('resources.create_resource') }}">+ Add Resource</a>
+</div>
+
+<div class="grid">
+  {% for r in resources %}
+  <div class="card">
+    <h4>{{ r.name }}</h4>
+    <p class="muted">{{ r.type.value | upper }}</p>
+    <p>Capacity: {{ r.capacity }}</p>
+    <p>Status:
+      {% if r.is_active %}
+        <span class="badge success">Active</span>
+      {% else %}
+        <span class="badge danger">Inactive</span>
+      {% endif %}
+    </p>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

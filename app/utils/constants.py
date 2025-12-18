@@ -1,0 +1,9 @@
+# Event rules
+MIN_EVENT_DURATION_MINUTES = 15
+MAX_EVENT_DURATION_HOURS = 12
+
+# Pagination defaults
+DEFAULT_PAGE_SIZE = 20
+
+# Report defaults
+DEFAULT_REPORT_RANGE_DAYS = 30

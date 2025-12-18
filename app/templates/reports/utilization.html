@@ -1,0 +1,51 @@
+{% extends "layouts/base.html" %}
+{% block title %}Utilization Report · EventScheduler{% endblock %}
+
+{% block content %}
+<h1>Resource Utilization</h1>
+
+<form method="get" class="card form-card">
+  <div class="form-group">
+    <label>Start Date</label>
+    <input type="date" name="start" required>
+  </div>
+
+  <div class="form-group">
+    <label>End Date</label>
+    <input type="date" name="end" required>
+  </div>
+
+  <button class="btn primary">Generate Report</button>
+</form>
+
+{% if report %}
+<div class="card mt">
+  <table>
+    <thead>
+      <tr>
+        <th>Resource</th>
+        <th>Type</th>
+        <th>Total Hours</th>
+        <th>Upcoming Bookings</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in report %}
+      <tr>
+        <td>{{ r.resource }}</td>
+        <td>{{ r.type }}</td>
+        <td>{{ r.total_hours }}</td>
+        <td>
+          {% for b in r.upcoming_bookings %}
+            <div class="muted">
+              {{ b.event }} ({{ b.start }} → {{ b.end }})
+            </div>
+          {% endfor %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+{% endblock %}

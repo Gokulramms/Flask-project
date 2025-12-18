@@ -1,0 +1,34 @@
+{% extends "layouts/base.html" %}
+{% block title %}Edit Event · EventScheduler{% endblock %}
+
+{% block content %}
+<h1>Edit Event</h1>
+
+<div class="card form-card">
+  <form method="post">
+    <div class="form-group">
+      <label>Title</label>
+      <input name="title" value="{{ event.title }}" required>
+    </div>
+
+    <div class="form-group">
+      <label>Description</label>
+      <textarea name="description">{{ event.description }}</textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Start Time</label>
+      <input type="datetime-local" name="start_time"
+             value="{{ event.start_time.strftime('%Y-%m-%dT%H:%M') }}" required>
+    </div>
+
+    <div class="form-group">
+      <label>End Time</label>
+      <input type="datetime-local" name="end_time"
+             value="{{ event.end_time.strftime('%Y-%m-%dT%H:%M') }}" required>
+    </div>
+
+    <button class="btn primary">Update Event</button>
+  </form>
+</div>
+{% endblock %}

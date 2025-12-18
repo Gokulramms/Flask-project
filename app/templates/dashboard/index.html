@@ -1,0 +1,35 @@
+{% extends "layouts/base.html" %}
+{% block title %}Dashboard · EventScheduler{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Dashboard</h1>
+
+<div class="grid stats">
+  <div class="card">
+    <h4>Total Events</h4>
+    <div class="stat">{{ metrics.total_events }}</div>
+  </div>
+  <div class="card">
+    <h4>Total Resources</h4>
+    <div class="stat">{{ metrics.total_resources }}</div>
+  </div>
+  <div class="card">
+    <h4>Allocations</h4>
+    <div class="stat">{{ metrics.total_allocations }}</div>
+  </div>
+</div>
+
+<div class="card mt">
+  <h3>Upcoming Events</h3>
+  <ul class="list">
+    {% for e in upcoming_events %}
+      <li>
+        <strong>{{ e.title }}</strong>
+        <span>{{ e.start_time }} → {{ e.end_time }}</span>
+      </li>
+    {% else %}
+      <li class="muted">No upcoming events</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

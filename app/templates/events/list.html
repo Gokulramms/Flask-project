@@ -1,0 +1,40 @@
+{% extends "layouts/base.html" %}
+{% block title %}Events · EventScheduler{% endblock %}
+
+{% block content %}
+<div class="header-row">
+  <h1>Events</h1>
+  <a class="btn primary" href="{{ url_for('events.create_event') }}">+ Create Event</a>
+</div>
+
+<div class="card">
+  <table>
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Status</th>
+        <th>Start</th>
+        <th>End</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for e in events %}
+      <tr>
+        <td>{{ e.title }}</td>
+        <td><span class="badge">{{ e.status.value }}</span></td>
+        <td>{{ e.start_time }}</td>
+        <td>{{ e.end_time }}</td>
+        <td>
+          <a class="link" href="{{ url_for('events.cancel_event', event_id=e.id) }}">Cancel</a>
+        </td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="5" class="muted">No events found</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
